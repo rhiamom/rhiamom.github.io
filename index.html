@@ -42,6 +42,7 @@
     <a href="#gridadjuster"><img src="icons/gridadjuster.png" alt=""><div><strong>GridAdjuster</strong><span>Reshape ground, build real basements</span></div></a>
     <a href="#convertiwall"><img src="icons/convertiwall.png" alt=""><div><strong>ConvertiWall</strong><span>Change one wall type into another</span></div></a>
     <a href="#homecrafter"><img src="icons/homecrafter.png" alt=""><div><strong>HomeCrafter Plus</strong><span>Make your own walls and floors</span></div></a>
+    <a href="#firstbornfix"><img src="icons/firstbornfix.svg" alt=""><div><strong>FirstBornFix</strong><span>Every baby gets their own genes</span></div></a>
   </div>
 
   <!-- ===================== SimPE ===================== -->
@@ -284,6 +285,48 @@
     <p class="source">Source: <a href="https://github.com/rhiamom/HomeCrafter-Plus-for-Mac">GitHub</a> · Original portable version: <a href="https://modthesims.info/d/699956/the-sims-2-homecrafter-plus-portable-version.html">oduska on MTS</a></p>
   </section>
 
+  <!-- ===================== FirstBornFix ===================== -->
+  <section class="tool" id="firstbornfix">
+    <div class="tool-head">
+      <img src="icons/firstbornfix.svg" alt="FirstBornFix icon">
+      <div>
+        <h2>FirstBornFix for Mac</h2>
+        <p class="credit">A fix for First-Born Syndrome, after Lazy Duchess's Sims2RPC fix for Windows</p>
+        <div class="tags"><span>Mac</span><span>App Store Super Collection</span></div>
+      </div>
+    </div>
+    <p>In The Sims 2, every baby born in a new play session gets the same genes as the last one:
+    the same personality and the same inherited looks. Until now Mac players had to roll the
+    pacifier in Create-a-Sim, or use Pescado's Batbox, at the start of every session. FirstBornFix
+    is a tiny patch to the game itself, so every baby gets a fresh roll, every time.</p>
+    <p>It only changes the game program. Your saves, neighborhoods and Downloads are not touched.
+    It's made for the <strong>Mac App Store Super Collection, version 1.2.5</strong>. On any other
+    version it refuses to run and changes nothing.</p>
+
+    <h3>How to install</h3>
+    <ol class="steps">
+      <li><strong>Quit The Sims 2.</strong></li>
+      <li><strong>Let Terminal change apps (one time).</strong> macOS protects App Store apps, even
+      from your password. Open <em>System Settings → Privacy &amp; Security → App Management</em>
+      and turn on <strong>Terminal</strong>. If it isn't listed, click <strong>+</strong> and choose
+      <em>Applications → Utilities → Terminal</em>. If Terminal is open, quit it (<kbd>⌘</kbd><kbd>Q</kbd>).</li>
+      <li><strong>Open Terminal</strong> (press <kbd>⌘</kbd><kbd>Space</kbd>, type <em>Terminal</em>,
+      press <kbd>Return</kbd>). Paste this line and press <kbd>Return</kbd>:
+        <div class="cmd"><code>curl -fL -o ~/Downloads/FirstBornFix.sh https://github.com/rhiamom/FirstBornFix-for-Mac/releases/latest/download/FirstBornFix.sh &amp;&amp; sudo zsh ~/Downloads/FirstBornFix.sh</code><button type="button" class="copy">Copy</button></div>
+      </li>
+      <li><strong>Type your Mac password</strong> and press <kbd>Return</kbd>. Nothing shows while you
+      type it; that's normal.</li>
+      <li>You should see <strong>FirstBornFix installed.</strong> Play as usual.</li>
+    </ol>
+    <div class="note">To remove it, with Terminal still allowed in App Management:
+      <div class="cmd"><code>sudo zsh ~/Downloads/FirstBornFix.sh --uninstall</code><button type="button" class="copy">Copy</button></div>
+      That puts back the original game file, which the installer saved first.</div>
+    <div class="downloads">
+      <a class="btn" data-repo="FirstBornFix-for-Mac" data-ext=".sh" href="https://github.com/rhiamom/FirstBornFix-for-Mac/releases/latest">Download the installer script</a>
+    </div>
+    <p class="source">Source and full instructions: <a href="https://github.com/rhiamom/FirstBornFix-for-Mac">GitHub</a></p>
+  </section>
+
   <!-- ===================== About ===================== -->
   <section class="tool" id="about">
     <h2>About</h2>
@@ -291,7 +334,7 @@
     had been left out: most of the community's utilities were Windows-only and the source code was
     sitting there, so I brought them over.</p>
     <p>Most of these tools are other people's work, and they deserve the credit: Quaxi and Chris
-    Hatch for SimPE, Lazy Duchess for CCMerger, Delphy for the Download Organiser, and above all
+    Hatch for SimPE, Lazy Duchess for CCMerger, Delphy for the Download Organiser, Lazy Duchess again for the Sims2RPC idea behind FirstBornFix, and above all
     Mootilda, whose tools make up most of this page. Mootilda has passed away. Her code runs in
     these Mac versions as she wrote it, kept as she left it.</p>
     <p>All the Mac apps are signed and notarized by Apple. Found a bug? Open an issue on the tool's
@@ -308,5 +351,16 @@
 </footer>
 
 <script src="releases.js"></script>
+<script>
+  // Copy buttons next to Terminal commands.
+  document.querySelectorAll(".cmd .copy").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const text = btn.parentElement.querySelector("code").textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = "Copied!"; }
+      catch (e) { btn.textContent = "Select and copy"; }
+      setTimeout(() => { btn.textContent = "Copy"; }, 2000);
+    });
+  });
+</script>
 </body>
 </html>
